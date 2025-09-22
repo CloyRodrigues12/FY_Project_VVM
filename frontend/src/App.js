@@ -5,7 +5,7 @@ import DataViewer from "./components/DataViewer";
 import BulkUpdate from "./components/BulkUpdate";
 import Dashboard from "./components/Dashboard";
 import Students from "./components/Students";
-import Institutions from "./components/Institutions";
+import Chatbot from "./components/Chatbot";
 import Fees from "./components/Fees";
 import "./App.css";
 import { jwtDecode } from "jwt-decode";
@@ -158,6 +158,22 @@ const SettingsIcon = () => (
   </svg>
 );
 
+const ChatbotIcon = () => (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="24"
+    height="24"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+  >
+    <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+  </svg>
+);
+
 const LogoutIcon = () => (
   <svg
     xmlns="http://www.w3.org/2000/svg"
@@ -286,6 +302,8 @@ const DashboardLayout = ({ user, onLogout }) => {
         return <Reports />;
       case "settings":
         return <Settings />;
+      case "chatbot": // Add this case
+        return <Chatbot />;
       case "dashboard":
       default:
         return <Dashboard user={user} />;
@@ -365,6 +383,12 @@ const DashboardLayout = ({ user, onLogout }) => {
                 componentName="upload"
               />
             )}
+            {/* Add the new Chatbot NavItem here */}
+            <NavItem
+              name="Chatbot"
+              icon={<ChatbotIcon />}
+              componentName="chatbot"
+            />
           </ul>
         </nav>
 

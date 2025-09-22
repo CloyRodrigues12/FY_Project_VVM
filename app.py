@@ -12,6 +12,7 @@ from functools import wraps
 import jwt
 from werkzeug.security import generate_password_hash, check_password_hash
 import json
+import chatbot_utils
 
 # Importing the custom validation functions
 from validation_students import _validate_and_prepare_student_sdcce, _validate_and_prepare_student_rms
@@ -23,7 +24,7 @@ import dashboard_utils
 import fees_dashboard_utils
 
 app = Flask(__name__)
-CORS(app)
+CORS(app, supports_credentials=True, resources={r"/api/*": {"origins": "*"}})
 
 # Database connection configuration
 DB_CONFIG = {
@@ -1471,6 +1472,33 @@ def dashboard_data():
 def test_connection():
     """Test endpoint to verify the API is working"""
     return jsonify({'message': 'API is working!'})
+#------------------------------ chat bot ------------------
+# --- ADVANCED CHATBOT ROUTE ---
+# --- ADVANCED CHATBOT ROUTE ---
+@app.route('/api/chatbot', methods=['POST'])
+@token_required
+def chatbot_handler():
+    """
+    Handles chatbot queries by processing them and executing the corresponding actions.
+    """
+    data = request.get_json()
+    query = data.get('query')
 
+    if not query:
+        return jsonify({"error": "No query provided"}), 400
+
+    try:
+        intent_data = chatbot_utils.process_query(query)
+        response_data = chatbot_utils.execute_query(intent_data)
+        return jsonify(response_data)
+        
+    except Exception as e:
+        print(f"Chatbot Error: {e}")
+        return jsonify({'text': 'An internal error occurred. Please try again later.'}), 500
+
+
+
+
+#---------------------------------------------
 if __name__ == '__main__':
     app.run(debug=True, port=5000, host='0.0.0.0')  # Allow external connections
